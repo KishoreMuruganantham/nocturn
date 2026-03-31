@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nocturn | AI Scholar Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#ffddb8",
+                        "tertiary-fixed": "#c5e7ff",
+                        "on-primary-fixed": "#2a1700",
+                        "inverse-surface": "#e4e1e9",
+                        "surface-container-low": "#1b1b20",
+                        "secondary-container": "#62400f",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#d8c3ad",
+                        "inverse-primary": "#855300",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-container": "#f59e0b",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "secondary-fixed-dim": "#f0bd82",
+                        "primary": "#ffc174",
+                        "on-secondary": "#472a00",
+                        "inverse-on-surface": "#303036",
+                        "surface-container": "#1f1f25",
+                        "background": "#131318",
+                        "on-primary-container": "#613b00",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "on-surface": "#e4e1e9",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#35343a",
+                        "on-tertiary": "#00344a",
+                        "on-secondary-fixed-variant": "#62400f",
+                        "on-background": "#e4e1e9",
+                        "secondary-fixed": "#ffddb8",
+                        "tertiary-container": "#1abdff",
+                        "secondary": "#f0bd82",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-bright": "#39383e",
+                        "on-primary": "#472a00",
+                        "primary-fixed-dim": "#ffb95f",
+                        "on-tertiary-fixed": "#001e2d",
+                        "tertiary": "#8fd5ff",
+                        "outline": "#a08e7a",
+                        "surface-container-high": "#2a292f",
+                        "surface-tint": "#ffb95f",
+                        "outline-variant": "#534434",
+                        "surface-variant": "#35343a",
+                        "surface": "#131318",
+                        "on-tertiary-container": "#004966",
+                        "surface-dim": "#131318",
+                        "on-primary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#ddac72"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #0A0A0F; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .focus-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0) 70%);
+            top: -200px;
+            right: -100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .grid-pattern {
+            background-image: radial-gradient(rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    
+        @keyframes gauge-glow {
+            0%, 100% { filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4)); }
+            50% { filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.7)); }
+        }
+        .animate-gauge { animation: gauge-glow 3s ease-in-out infinite; }
+        </style>
+</head>
+<body class="font-body text-on-surface antialiased grid-pattern">
+<!-- Focus Orb Decoration -->
+<div class="focus-orb"></div>
+<!-- Sidebar Shell -->
+<aside class="w-[72px] h-screen fixed left-0 top-0 flex flex-col items-center py-6 bg-zinc-950/60 backdrop-blur-xl border-r border-amber-900/15 shadow-[0_20px_40px_rgba(0,0,0,0.4)] z-50">
+<div class="mb-10">
+<span class="text-amber-500 font-bold tracking-tighter text-2xl font-headline">N</span>
+</div>
+<nav class="flex flex-col gap-6 items-center flex-grow">
+<button class="text-amber-500 bg-amber-500/10 rounded-xl p-3 active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</button>
+<button class="text-zinc-500 p-3 hover:text-amber-200 hover:bg-zinc-800/50 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+</button>
+<button class="text-zinc-500 p-3 hover:text-amber-200 hover:bg-zinc-800/50 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+</button>
+<button class="text-zinc-500 p-3 hover:text-amber-200 hover:bg-zinc-800/50 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</button>
+<button class="text-zinc-500 p-3 hover:text-amber-200 hover:bg-zinc-800/50 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</nav>
+<div class="mt-auto">
+<button class="text-zinc-500 p-3 hover:text-amber-200 hover:bg-zinc-800/50 rounded-xl transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</aside>
+<!-- Top Bar Shell -->
+<header class="h-20 w-[calc(100%-72px)] ml-[72px] sticky top-0 flex justify-between items-center px-8 z-40 bg-zinc-950/40 backdrop-blur-md tonal-shift bg-zinc-950/20">
+<div class="flex flex-col">
+<h1 class="text-2xl font-bold font-headline tracking-tight text-on-surface">Dashboard</h1>
+<p class="text-xs text-on-surface-variant font-medium">Good evening, Alex • March 31, 2026</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-zinc-500 text-lg">search</span>
+</div>
+<input class="bg-surface-container-lowest/50 border-none rounded-xl py-2 pl-10 pr-4 w-64 text-sm focus:ring-1 focus:ring-amber-500/30 transition-all placeholder:text-zinc-600" placeholder="Ask Nocturn anything..." type="text"/>
+</div>
+<button class="relative text-zinc-400 hover:text-amber-400 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary-container rounded-full border-2 border-zinc-950"></span>
+</button>
+<button class="text-zinc-400 hover:text-amber-400 transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border border-amber-900/20">
+<img alt="Alex's profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a young man with a focused and calm expression, soft cinematic indoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiT-eZIt_zb9Lofdp_uYONAMRxqQu52GZywke6BhOyPAAmBU8rwdaJGXgiAa0To_WePPUDx7kf8apydRhy0EXKT42R0y8NC5DXC8W4aLfSgedkn_IH_mvltpHsGt9A_I4hv0SRS8EKKvNjMJtcSOSU3rA7iiO2PmmmE5tslx_srSqMkCf5KRxUxhxNoJe7GNFwepydMa4oKmK7hi036qQulGA0gRphMZzfTxIrRVwh5C6Br5Et5KZ7iGiXjnhYyVq1iF_HLKBxm8E"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[72px] p-8 max-w-[1600px] mx-auto relative z-10">
+<!-- Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<div class="glass-card p-6 rounded-xl flex flex-col">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-2">Total Questions</span>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-headline font-bold">1,247</span>
+<span class="text-emerald-500 text-xs font-bold mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +23
+                    </span>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-2">Study Streak</span>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-headline font-bold flex items-center gap-2">
+                        14 <span class="material-symbols-outlined text-amber-500" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</span>
+<span class="text-on-surface-variant text-xs font-medium mb-1">days streak</span>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-2">Subjects Studied</span>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-headline font-bold">6</span>
+<div class="flex -space-x-2 mb-1">
+<div class="w-6 h-6 rounded-full bg-[#14B8A6]"></div>
+<div class="w-6 h-6 rounded-full bg-[#8B5CF6]"></div>
+<div class="w-6 h-6 rounded-full bg-[#F43F5E]"></div>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-2">Avg. Accuracy</span>
+<div class="flex items-center justify-between">
+<span class="text-3xl font-headline font-bold">87%</span>
+<div class="relative w-12 h-12">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-zinc-800" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-amber-500" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="16.3" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold">+3%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dashboard Layout Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Activity & Sessions -->
+<div class="col-span-12 lg:col-span-7 space-y-8">
+<!-- Weekly Activity -->
+<section class="glass-card p-8 rounded-xl">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-xl font-headline font-bold">Weekly Activity</h2>
+<select class="bg-surface-container border-none text-xs rounded-lg py-1 pl-3 pr-8 focus:ring-0 text-on-surface-variant">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2">
+<div class="flex flex-col items-center flex-1 gap-2 group/bar relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/5 shadow-xl text-primary">1.2 hrs • 24 Qs</div>
+<div class="w-full bg-amber-500/10 rounded-t-lg h-[40%] group-hover/bar:bg-primary-container/40 group-hover/bar:-translate-y-1 transition-all duration-300"></div>
+<span class="text-[10px] text-zinc-500 uppercase font-bold">Mon</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group/bar relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/5 shadow-xl text-primary">2.4 hrs • 48 Qs</div>
+<div class="w-full bg-amber-500/10 rounded-t-lg h-[65%] group-hover/bar:bg-primary-container/40 group-hover/bar:-translate-y-1 transition-all duration-300"></div>
+<span class="text-[10px] text-zinc-500 uppercase font-bold">Tue</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group/bar relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/5 shadow-xl text-primary">1.8 hrs • 36 Qs</div>
+<div class="w-full bg-amber-500/10 rounded-t-lg h-[55%] group-hover/bar:bg-primary-container/40 group-hover/bar:-translate-y-1 transition-all duration-300"></div>
+<span class="text-[10px] text-zinc-500 uppercase font-bold">Wed</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group/bar relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/5 shadow-xl text-primary">4.2 hrs • 84 Qs</div>
+<div class="w-full bg-amber-500 rounded-t-lg h-[90%] shadow-[0_0_20px_rgba(245,158,11,0.2)] group-hover/bar:bg-primary group-hover/bar:-translate-y-1 transition-all duration-300"></div>
+<span class="text-[10px] text-amber-500 uppercase font-bold">Thu</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group/bar relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/5 shadow-xl text-primary">3.1 hrs • 62 Qs</div>
+<div class="w-full bg-amber-500/10 rounded-t-lg h-[75%] group-hover/bar:bg-primary-container/40 group-hover/bar:-translate-y-1 transition-all duration-300"></div>
+<span class="text-[10px] text-zinc-500 uppercase font-bold">Fri</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group/bar relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/5 shadow-xl text-primary">1.5 hrs • 30 Qs</div>
+<div class="w-full bg-amber-500/10 rounded-t-lg h-[45%] group-hover/bar:bg-primary-container/40 group-hover/bar:-translate-y-1 transition-all duration-300"></div>
+<span class="text-[10px] text-zinc-500 uppercase font-bold">Sat</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2 group/bar relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/5 shadow-xl text-primary">0.8 hrs • 16 Qs</div>
+<div class="w-full bg-amber-500/10 rounded-t-lg h-[30%] group-hover/bar:bg-primary-container/40 group-hover/bar:-translate-y-1 transition-all duration-300"></div>
+<span class="text-[10px] text-zinc-500 uppercase font-bold">Sun</span>
+</div></div>
+</section>
+<!-- Recent Sessions -->
+<section class="glass-card p-8 rounded-xl">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-headline font-bold">Recent Sessions</h2>
+<button class="text-amber-500 text-xs font-bold hover:underline hover:text-primary active:scale-95 transition-all">View All</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low/40 group hover:bg-surface-container-low/80 transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6]">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Calculus II: Integration</h4>
+<p class="text-[10px] text-zinc-500">2 hours ago • 45 min session</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-amber-500 transition-colors">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low/40 group hover:bg-surface-container-low/80 transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center text-[#8B5CF6]">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Quantum Mechanics</h4>
+<p class="text-[10px] text-zinc-500">Yesterday • 1h 20m session</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-amber-500 transition-colors">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low/40 group hover:bg-surface-container-low/80 transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-[#14B8A6]/10 flex items-center justify-center text-[#14B8A6]">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Organic Chemistry</h4>
+<p class="text-[10px] text-zinc-500">Yesterday • 30 min session</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-amber-500 transition-colors">chevron_right</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Breakdown & Improvements -->
+<div class="col-span-12 lg:col-span-5 space-y-8">
+<!-- Subject Breakdown -->
+<section class="glass-card p-8 rounded-xl">
+<h2 class="text-xl font-headline font-bold mb-8">Subject Breakdown</h2>
+<div class="space-y-6">
+<div class="group/row relative hover:bg-white/5 hover:scale-[1.02] transition-all duration-300 p-2 -m-2 rounded-lg cursor-default">
+<div class="flex justify-between text-xs font-bold mb-2 group-hover/row:text-on-surface transition-colors">
+<span class="text-zinc-400 group-hover/row:text-primary transition-colors">Mathematics</span>
+<div class="flex items-center gap-3">
+<button class="opacity-0 group-hover/row:opacity-100 text-[9px] uppercase tracking-tighter bg-surface-container px-2 py-0.5 rounded border border-white/10 hover:bg-white/10 transition-all">Review</button>
+<span class="text-on-surface"><span class="group-hover/row:hidden">85%</span><span class="hidden group-hover/row:inline">85% • 170/200</span></span>
+</div>
+</div>
+<div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden group-hover/row:ring-1 group-hover/row:ring-white/10 transition-all">
+<div class="h-full bg-[#3B82F6] rounded-full group-hover/row:brightness-125 transition-all" style="width: 85%"></div>
+</div>
+</div>
+<div class="group/row relative hover:bg-white/5 hover:scale-[1.02] transition-all duration-300 p-2 -m-2 rounded-lg cursor-default">
+<div class="flex justify-between text-xs font-bold mb-2 group-hover/row:text-on-surface transition-colors">
+<span class="text-zinc-400 group-hover/row:text-[#8B5CF6] transition-colors">Physics</span>
+<div class="flex items-center gap-3">
+<button class="opacity-0 group-hover/row:opacity-100 text-[9px] uppercase tracking-tighter bg-surface-container px-2 py-0.5 rounded border border-white/10 hover:bg-white/10 transition-all">Review</button>
+<span class="text-on-surface"><span class="group-hover/row:hidden">72%</span><span class="hidden group-hover/row:inline">72% • 144/200</span></span>
+</div>
+</div>
+<div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden group-hover/row:ring-1 group-hover/row:ring-white/10 transition-all">
+<div class="h-full bg-[#8B5CF6] rounded-full group-hover/row:brightness-125 transition-all" style="width: 72%"></div>
+</div>
+</div>
+<div class="group/row relative hover:bg-white/5 hover:scale-[1.02] transition-all duration-300 p-2 -m-2 rounded-lg cursor-default">
+<div class="flex justify-between text-xs font-bold mb-2 group-hover/row:text-on-surface transition-colors">
+<span class="text-zinc-400 group-hover/row:text-[#14B8A6] transition-colors">Chemistry</span>
+<div class="flex items-center gap-3">
+<button class="opacity-0 group-hover/row:opacity-100 text-[9px] uppercase tracking-tighter bg-surface-container px-2 py-0.5 rounded border border-white/10 hover:bg-white/10 transition-all">Review</button>
+<span class="text-on-surface"><span class="group-hover/row:hidden">68%</span><span class="hidden group-hover/row:inline">68% • 136/200</span></span>
+</div>
+</div>
+<div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden group-hover/row:ring-1 group-hover/row:ring-white/10 transition-all">
+<div class="h-full bg-[#14B8A6] rounded-full group-hover/row:brightness-125 transition-all" style="width: 68%"></div>
+</div>
+</div>
+<div class="group/row relative hover:bg-white/5 hover:scale-[1.02] transition-all duration-300 p-2 -m-2 rounded-lg cursor-default">
+<div class="flex justify-between text-xs font-bold mb-2 group-hover/row:text-on-surface transition-colors">
+<span class="text-zinc-400 group-hover/row:text-[#F43F5E] transition-colors">Literature</span>
+<div class="flex items-center gap-3">
+<button class="opacity-0 group-hover/row:opacity-100 text-[9px] uppercase tracking-tighter bg-surface-container px-2 py-0.5 rounded border border-white/10 hover:bg-white/10 transition-all">Review</button>
+<span class="text-on-surface"><span class="group-hover/row:hidden">94%</span><span class="hidden group-hover/row:inline">94% • 188/200</span></span>
+</div>
+</div>
+<div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden group-hover/row:ring-1 group-hover/row:ring-white/10 transition-all">
+<div class="h-full bg-[#F43F5E] rounded-full group-hover/row:brightness-125 transition-all" style="width: 94%"></div>
+</div>
+</div></div>
+</section>
+<!-- Areas to Improve -->
+<section class="glass-card p-8 rounded-xl">
+<div class="flex items-center gap-2 mb-6 text-amber-500">
+<span class="material-symbols-outlined">bolt</span>
+<h2 class="text-xl font-headline font-bold text-on-surface">Focus Areas</h2>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 flex items-start gap-4">
+<div class="p-2 rounded-lg bg-amber-500/20">
+<span class="material-symbols-outlined text-amber-500 text-lg">psychology</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-amber-100">Integration by Parts</h4>
+<p class="text-[11px] text-on-surface-variant mt-1">Accuracy dropped by 12% in the last session. Recommend review.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/40 border border-white/5 flex items-start gap-4">
+<div class="p-2 rounded-lg bg-zinc-800">
+<span class="material-symbols-outlined text-zinc-400 text-lg">history_edu</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Lewis Structures</h4>
+<p class="text-[11px] text-on-surface-variant mt-1">3 pending questions in your "Tricky" collection.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/40 border border-white/5 flex items-start gap-4">
+<div class="p-2 rounded-lg bg-zinc-800">
+<span class="material-symbols-outlined text-zinc-400 text-lg">functions</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Vector Spaces</h4>
+<p class="text-[11px] text-on-surface-variant mt-1">High conceptual complexity. Practice more proofs.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 bg-primary-container text-on-primary py-3 rounded-xl font-bold text-sm hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-amber-900/20 hover:bg-[#D97706] active:scale-[0.97] transition-all" style="background-color: #F59E0B;">
+                        Generate Quick Quiz
+                    </button>
+</section>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Restricted to Dashboard/Home according to rules -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary-container text-on-primary rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.4)] flex items-center justify-center group hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-full mr-4 bg-zinc-900 text-white text-xs px-3 py-2 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">New Session</span>
+</button>
+</body></html>

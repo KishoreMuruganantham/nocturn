@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nocturn — Your AI-Powered Night Study Companion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#493900",
+              "secondary-container": "#78350f",
+              "tertiary": "#f59e0b",
+              "on-error-container": "#fecaca",
+              "on-tertiary": "#000000",
+              "surface-container-highest": "#1c1c1c",
+              "error-container": "#7f1d1d",
+              "on-primary-container": "#fef3c7",
+              "inverse-surface": "#e5e5e5",
+              "surface-container-lowest": "#0a0a0a",
+              "error": "#f87171",
+              "surface-container": "#121212",
+              "surface-container-high": "#171717",
+              "outline": "#404040",
+              "on-secondary-container": "#ffedd5",
+              "on-tertiary-fixed": "#000000",
+              "secondary": "#fbbf24",
+              "tertiary-fixed": "#fde68a",
+              "on-background": "#f5f5f5",
+              "on-error": "#ffffff",
+              "surface-dim": "#0f0f0f",
+              "on-secondary": "#000000",
+              "secondary-fixed-dim": "#fbbf24",
+              "surface-container-low": "#101010",
+              "primary-container": "#f59e0b",
+              "surface-bright": "#262626",
+              "on-primary-fixed": "#000000",
+              "inverse-primary": "#d97706",
+              "tertiary-fixed-dim": "#f59e0b",
+              "primary-fixed": "#fde68a",
+              "primary": "#f59e0b",
+              "secondary-fixed": "#fef3c7",
+              "on-secondary-fixed": "#000000",
+              "on-surface": "#f5f5f5",
+              "background": "#0a0a0a",
+              "on-tertiary-container": "#fef3c7",
+              "primary-fixed-dim": "#f59e0b",
+              "on-surface-variant": "#a3a3a3",
+              "on-secondary-fixed-variant": "#451a03",
+              "surface-tint": "#f59e0b",
+              "inverse-on-surface": "#0a0a0a",
+              "on-primary-fixed-variant": "#451a03",
+              "on-primary": "#000000",
+              "surface": "#0a0a0a",
+              "surface-variant": "#1c1c1c",
+              "outline-variant": "#262626",
+              "tertiary-container": "#78350f"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans", "sans-serif"],
+              "body": ["Plus Jakarta Sans", "sans-serif"],
+              "label": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .headline-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.08);
+        }
+        .ambient-orb {
+            position: absolute;
+            filter: blur(120px);
+            z-index: -1;
+            border-radius: 50%;
+            opacity: 0.08;
+        }
+        .luminescent-shadow {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.15);
+        }
+        .luminescent-shadow-strong {
+            box-shadow: 0 0 50px rgba(245, 158, 11, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-background selection:bg-primary/20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/5">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold bg-gradient-to-r from-primary to-amber-200 bg-clip-text text-transparent headline-font tracking-tight">
+            Nocturn
+        </div>
+<div class="hidden md:flex gap-10 items-center font-medium font-label">
+<a class="text-primary font-semibold border-b-2 border-primary pb-1" href="#">Features</a>
+<a class="text-neutral-400 hover:text-primary transition-all duration-300" href="#">How It Works</a>
+<a class="text-neutral-400 hover:text-primary transition-all duration-300" href="#">Pricing</a>
+</div>
+<button class="bg-primary text-black font-bold px-6 py-2.5 rounded-lg active:scale-95 transition-all luminescent-shadow hover:luminescent-shadow-strong">
+            Get Started
+        </button>
+</div>
+</nav>
+<main class="relative pt-24">
+<!-- Ambient Orbs -->
+<div class="ambient-orb bg-primary w-[600px] h-[600px] -top-40 -left-20"></div>
+<div class="ambient-orb bg-primary w-[500px] h-[500px] top-[30%] -right-40"></div>
+<div class="ambient-orb bg-neutral-700 w-[400px] h-[400px] bottom-[10%] left-[20%]"></div>
+<!-- Hero Section -->
+<section class="relative max-w-7xl mx-auto px-8 py-20 md:py-32 flex flex-col items-start min-h-[819px] justify-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-surface-container-highest/60 border border-outline-variant/30 mb-8">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">nightlight</span>
+<span class="text-primary text-xs font-bold uppercase tracking-widest headline-font">Nightly Focus Mode</span>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-8 mb-6">
+<h1 class="text-7xl md:text-9xl font-extrabold headline-font text-on-surface leading-none tracking-tighter">
+<span class="bg-gradient-to-r from-white via-primary to-amber-600 bg-clip-text text-transparent">Nocturn</span>
+</h1>
+<div class="w-24 h-24 flex items-center justify-center rounded-2xl glass-card rotate-12 border-primary/20">
+<span class="material-symbols-outlined text-6xl text-primary" style="font-variation-settings: 'FILL' 1;">owl</span>
+</div>
+</div>
+<p class="text-2xl md:text-3xl text-on-surface font-light max-w-2xl mb-4 leading-relaxed">
+            Your AI-Powered <span class="text-primary font-semibold">Night Study</span> Companion.
+        </p>
+<p class="text-lg text-on-surface-variant max-w-xl mb-12 font-body leading-relaxed">
+            Get step-by-step solutions, track your progress, and master any subject — all with the help of advanced AI designed for late-night productivity.
+        </p>
+<div class="flex flex-wrap gap-6">
+<button class="px-8 py-4 bg-primary text-black font-bold rounded-lg text-lg luminescent-shadow hover:scale-105 transition-transform">
+                Start Studying
+            </button>
+<button class="px-8 py-4 glass-card text-on-surface font-bold rounded-lg text-lg hover:bg-white/5 transition-colors flex items-center gap-2 border-white/10">
+<span class="material-symbols-outlined">play_circle</span>
+                Watch Demo
+            </button>
+</div>
+<!-- Floating Preview Element -->
+<div class="mt-20 w-full max-w-5xl self-center glass-card rounded-2xl p-3 overflow-hidden shadow-2xl relative border-white/5">
+<img alt="Nocturn Dashboard" class="w-full rounded-xl opacity-90 contrast-[1.05] hover:opacity-100 transition-all duration-700" data-alt="high-tech sleek homework assistant dashboard showing complex math equations solved with clean diagrams and amber glowing accents in dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASaJMA2cXSlPY_kXxtsuLzFttIiZ52bbPz1RL6UYi5CCorKNliiG16wlRICdui-s30b_7WkKzBV8aDphMqk4U07mb1a3sPtpw7ECRmec6q5WbdbLwPjIB8ebfjGZYK-YoZjXf4q54WFBmMoj4-_Bs5xyUOgj9GhHaiyHkipEfmTlLwwekCUY_0rGiY5GSRv66ntSF-aPOnT-veH4PiTBKo6dZr6Sbbut8cXR_rF3OTz7VfFIzKIQIMqXit93_1JOLEV3xi0hOsL_4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="bg-surface-container-lowest py-32 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="mb-20">
+<h2 class="text-primary text-sm font-bold uppercase tracking-widest headline-font mb-4">Unmatched Intelligence</h2>
+<h3 class="text-5xl md:text-6xl font-bold headline-font text-on-surface">Why Students Love Nocturn.</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Feature 1 -->
+<div class="glass-card p-10 rounded-lg group hover:border-primary/30 transition-all duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">schema</span>
+<h4 class="text-xl font-bold headline-font mb-4">Step-by-Step Solutions</h4>
+<p class="text-on-surface-variant font-body leading-relaxed">Complex problems broken down into digestible, logical steps that actually teach you how to solve them.</p>
+<div class="mt-6 w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-10 rounded-lg group hover:border-primary/30 transition-all duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">insights</span>
+<h4 class="text-xl font-bold headline-font mb-4">Track Progress</h4>
+<p class="text-on-surface-variant font-body leading-relaxed">Visualize your mastery across different subjects with detailed heatmaps and progress charts.</p>
+<div class="mt-6 w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-10 rounded-lg group hover:border-primary/30 transition-all duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">cloud_off</span>
+<h4 class="text-xl font-bold headline-font mb-4">Works Offline</h4>
+<p class="text-on-surface-variant font-body leading-relaxed">No internet? No problem. Nocturn stores your core model locally for uninterrupted focus in any environment.</p>
+<div class="mt-6 w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="glass-card p-10 rounded-lg group hover:border-primary/30 transition-all duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<h4 class="text-xl font-bold headline-font mb-4">Multiple Subjects</h4>
+<p class="text-on-surface-variant font-body leading-relaxed">From advanced calculus to medieval history, our AI is trained on specialized datasets for every academic field.</p>
+<div class="mt-6 w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+<!-- Feature 5 -->
+<div class="glass-card p-10 rounded-lg group hover:border-primary/30 transition-all duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h4 class="text-xl font-bold headline-font mb-4">Smart Hints</h4>
+<p class="text-on-surface-variant font-body leading-relaxed">Not just answers. Nocturn gives you subtle nudges and conceptual hints to help you cross the finish line alone.</p>
+<div class="mt-6 w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+<!-- Feature 6 -->
+<div class="glass-card p-10 rounded-lg group hover:border-primary/30 transition-all duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">shield</span>
+<h4 class="text-xl font-bold headline-font mb-4">Secure &amp; Private</h4>
+<p class="text-on-surface-variant font-body leading-relaxed">Your data and documents are encrypted end-to-end. We never sell student data to third parties.</p>
+<div class="mt-6 w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-32 px-8 overflow-hidden">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24">
+<h2 class="text-5xl font-bold headline-font mb-6">Simple. Fast. Effective.</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Three steps to mastering your coursework.</p>
+</div>
+<div class="relative grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Step 1 -->
+<div class="relative flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center text-3xl font-bold text-primary headline-font mb-8 luminescent-shadow">
+                        1
+                    </div>
+<h4 class="text-2xl font-bold headline-font mb-4">Ask a Question</h4>
+<p class="text-on-surface-variant font-body">Scan your homework or type a specific concept you're struggling with.</p>
+<!-- Connector -->
+<div class="hidden md:block absolute top-12 left-[65%] w-[70%] h-[1px] bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center text-3xl font-bold text-primary headline-font mb-8 luminescent-shadow">
+                        2
+                    </div>
+<h4 class="text-2xl font-bold headline-font mb-4">Get AI Analysis</h4>
+<p class="text-on-surface-variant font-body">Our engine analyzes the problem and identifies the underlying principles instantly.</p>
+<!-- Connector -->
+<div class="hidden md:block absolute top-12 left-[65%] w-[70%] h-[1px] bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center text-3xl font-bold text-primary headline-font mb-8 luminescent-shadow">
+                        3
+                    </div>
+<h4 class="text-2xl font-bold headline-font mb-4">Learn &amp; Master</h4>
+<p class="text-on-surface-variant font-body">Review the solution and practice similar problems to cement your understanding.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-7xl mx-auto px-8 py-32">
+<div class="glass-card rounded-[2.5rem] p-12 md:p-20 text-center relative overflow-hidden border-white/10">
+<div class="ambient-orb bg-primary w-[400px] h-[400px] -top-20 -right-20 opacity-10"></div>
+<h2 class="text-5xl md:text-7xl font-extrabold headline-font mb-8 tracking-tighter">Ready to own the night?</h2>
+<p class="text-xl text-on-surface-variant max-w-xl mx-auto mb-12">Join over 500,000 students who use Nocturn to breeze through their assignments.</p>
+<div class="flex justify-center gap-6">
+<button class="px-12 py-5 bg-primary text-black font-bold rounded-lg text-xl luminescent-shadow-strong hover:scale-105 transition-transform">
+                    Get Nocturn Free
+                </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 px-8 bg-black border-t border-white/5">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-2xl font-bold text-primary headline-font mb-6 tracking-tight">Nocturn</div>
+<p class="text-neutral-500 font-body text-sm leading-relaxed mb-6">
+                Designed for the focused, the curious, and the night owls. AI that understands you.
+            </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-neutral-400 hover:text-primary transition-colors border-white/10" href="#">
+<span class="material-symbols-outlined text-lg">share</span>
+</a>
+<a class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-neutral-400 hover:text-primary transition-colors border-white/10" href="#">
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+</a>
+<a class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-neutral-400 hover:text-primary transition-colors border-white/10" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-white headline-font mb-6 text-sm uppercase tracking-widest">Product</h5>
+<ul class="space-y-4 text-neutral-500 font-body text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Features</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Roadmap</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Chrome Extension</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-white headline-font mb-6 text-sm uppercase tracking-widest">Resources</h5>
+<ul class="space-y-4 text-neutral-500 font-body text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Documentation</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Student Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Community</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Study Tips</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-white headline-font mb-6 text-sm uppercase tracking-widest">Company</h5>
+<ul class="space-y-4 text-neutral-500 font-body text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-neutral-600">
+<div>© 2026 Nocturn. All rights reserved.</div>
+<div class="mt-4 md:mt-0 flex gap-6">
+<a class="hover:text-primary" href="#">Cookie Policy</a>
+<a class="hover:text-primary" href="#">Security</a>
+<a class="hover:text-primary" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nocturn | Late-Night Scholar Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "tertiary-fixed": "#c5e7ff",
+                        "on-tertiary": "#00344a",
+                        "surface-container": "#1f1f25",
+                        "surface-dim": "#131318",
+                        "outline-variant": "#534434",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "surface-variant": "#35343a",
+                        "on-secondary-fixed-variant": "#62400f",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "on-primary-fixed-variant": "#653e00",
+                        "on-tertiary-fixed": "#001e2d",
+                        "tertiary-container": "#1abdff",
+                        "outline": "#a08e7a",
+                        "inverse-on-surface": "#303036",
+                        "secondary-container": "#62400f",
+                        "surface-container-highest": "#35343a",
+                        "background": "#131318",
+                        "surface-tint": "#ffb95f",
+                        "on-secondary": "#472a00",
+                        "secondary-fixed-dim": "#f0bd82",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a292f",
+                        "inverse-surface": "#e4e1e9",
+                        "inverse-primary": "#855300",
+                        "tertiary": "#8fd5ff",
+                        "on-primary-fixed": "#2a1700",
+                        "primary-container": "#f59e0b",
+                        "surface": "#131318",
+                        "primary": "#ffc174",
+                        "on-secondary-fixed": "#2a1700",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e4e1e9",
+                        "on-primary-container": "#613b00",
+                        "secondary": "#f0bd82",
+                        "on-surface-variant": "#d8c3ad",
+                        "on-tertiary-container": "#004966",
+                        "primary-fixed": "#ffddb8",
+                        "on-secondary-container": "#ddac72",
+                        "error-container": "#93000a",
+                        "on-primary": "#472a00",
+                        "surface-container-low": "#1b1b20",
+                        "surface-bright": "#39383e",
+                        "primary-fixed-dim": "#ffb95f"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(53, 52, 58, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Focus Orb Simulation */
+        .focus-orb {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, rgba(19, 19, 24, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body selection:bg-primary/30 overflow-hidden">
+<!-- Background Orbs -->
+<div class="focus-orb top-[-200px] left-[-200px]"></div>
+<div class="focus-orb bottom-[-300px] right-[-100px] opacity-50"></div>
+<div class="flex h-screen relative z-10">
+<!-- SideNavBar Shared Component Logic -->
+<aside class="w-[280px] h-full fixed left-0 top-0 border-r-0 bg-slate-900/95 dark:bg-[#131318] flex flex-col h-screen p-6 overflow-y-auto shadow-2xl shadow-black/40 z-20">
+<!-- Header Identity -->
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 bg-gradient-to-br from-primary-container to-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</div>
+<div>
+<h1 class="font-headline tracking-tight headline-md text-xl font-bold text-amber-500 dark:text-[#F59E0B]">Nocturn</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-medium">Luminescent Sanctuary</p>
+</div>
+</div>
+<!-- New Chat CTA -->
+<button class="mb-8 flex items-center justify-center gap-2 w-full py-3.5 rounded-xl border border-outline-variant/30 text-primary font-semibold hover:bg-surface-variant/40 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="font-label">New Chat</span>
+</button>
+<!-- Navigation History -->
+<nav class="flex-1 space-y-8 no-scrollbar overflow-y-auto">
+<div class="space-y-3">
+<h2 class="px-3 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">Today</h2>
+<div class="space-y-1">
+<button class="w-full text-left px-3 py-3 text-amber-400 dark:text-[#FFC174] font-semibold bg-[#1F1F25] rounded-lg border-l-2 border-primary transition-all flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span class="truncate">Solving Quadratic Equations</span>
+</button>
+<button class="w-full text-left px-3 py-3 text-slate-400 dark:text-[#D8C3AD] hover:bg-[#35343A]/40 transition-colors duration-200 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span class="truncate">Essay Structure Review</span>
+</button>
+</div>
+</div>
+<div class="space-y-3">
+<h2 class="px-3 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">Yesterday</h2>
+<div class="space-y-1">
+<button class="w-full text-left px-3 py-3 text-slate-400 dark:text-[#D8C3AD] hover:bg-[#35343A]/40 transition-colors duration-200 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span class="truncate">Physics Forces Problem</span>
+</button>
+</div>
+</div>
+<div class="space-y-3">
+<h2 class="px-3 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">Library</h2>
+<div class="space-y-1">
+<button class="w-full text-left px-3 py-3 text-slate-400 dark:text-[#D8C3AD] hover:bg-[#35343A]/40 transition-colors duration-200 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span>Starred Discussions</span>
+</button>
+<button class="w-full text-left px-3 py-3 text-slate-400 dark:text-[#D8C3AD] hover:bg-[#35343A]/40 transition-colors duration-200 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+<span>Archived Chats</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Bottom User Profile -->
+<div class="mt-auto pt-6 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Alex" class="w-10 h-10 rounded-full object-cover grayscale" data-alt="Close up portrait of a young man with thoughtful expression in soft low light, monochromatic film aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPq1UCKNHYTqnJ79wZxRRTvQ2C5zRKftb3CQ_Ik44NmBAQNkM2XHsF2_RKdEeBudrSVx7aec3IIn3n_oy5ncZ9_Ix2OxNz3rsHCy8Y_U9LyvupqQPULDeqs9wrA6Sup4OvRDp6NXY0zF4f3zjpslf8GjYG-oNoqUxCkayzrJZtas8g9FuV55PywV98e8tiBy__dsVLB1OMYQ5e42SuL3gGaZbEAZXFEItaJLSCaWQDWsfbQ9tkn4xCuXPcmGmgoI-fPoQueJ9-N_A"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Alex</p>
+<p class="text-[10px] text-on-surface-variant">Scholar Tier</p>
+</div>
+</div>
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[280px] flex flex-col relative bg-[#111118]">
+<!-- TopNavBar Shared Component Logic -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 flex items-center justify-between px-8 bg-slate-900/60 dark:bg-[#131318]/60 backdrop-blur-xl z-30 tonal shift bg-[#1B1B20]">
+<div class="flex items-center gap-4">
+<h2 class="font-headline font-medium text-lg text-amber-500 dark:text-[#F59E0B]">Current Discussion</h2>
+<span class="px-3 py-1 bg-primary-container/10 text-primary text-[11px] font-bold rounded-full tracking-wider border border-primary/20">MATHEMATICS</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-lowest/50 border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary/40 placeholder:text-on-surface-variant/40" placeholder="Search insights..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-amber-300 transition-colors"><span class="material-symbols-outlined">share</span></button>
+<button class="p-2 text-on-surface-variant hover:text-amber-300 transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+</header>
+<!-- Chat Canvas -->
+<div class="flex-1 overflow-y-auto pt-24 pb-40 px-12 max-w-5xl mx-auto w-full space-y-12 no-scrollbar">
+<!-- Message: User -->
+<div class="flex justify-end items-start gap-4">
+<div class="max-w-[70%]">
+<div class="bg-gradient-to-br from-primary-container to-primary-fixed-dim p-5 rounded-2xl rounded-tr-none shadow-xl shadow-primary-container/10">
+<p class="text-on-primary font-medium leading-relaxed">Can you help me solve x² + 5x + 6 = 0?</p>
+</div>
+<span class="block text-[10px] text-on-surface-variant mt-2 text-right">Sent at 11:42 PM</span>
+</div>
+</div>
+<!-- Message: Assistant -->
+<div class="flex justify-start items-start gap-5">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="max-w-[85%] space-y-6">
+<div class="glass-panel p-8 rounded-2xl rounded-tl-none border border-outline-variant/10 shadow-2xl">
+<p class="text-on-surface-variant leading-relaxed text-lg mb-8">Of course! This is a classic quadratic equation. Let's break it down using factoring, which is often the most elegant path.</p>
+<!-- Steps List -->
+<div class="space-y-6 ml-2">
+<div class="flex gap-6 items-start">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/40 flex items-center justify-center shrink-0 text-primary font-bold text-sm">1</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-1">Identify Equation</h4>
+<p class="text-on-surface-variant text-sm font-mono bg-surface-container-lowest/50 py-1 px-3 rounded inline-block">x² + 5x + 6 = 0</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/40 flex items-center justify-center shrink-0 text-primary font-bold text-sm">2</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-1">Find Factors</h4>
+<p class="text-on-surface-variant text-sm">Look for two numbers that multiply to <span class="text-primary font-bold">6</span> and add to <span class="text-primary font-bold">5</span>. Those numbers are <span class="italic">2</span> and <span class="italic">3</span>.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/40 flex items-center justify-center shrink-0 text-primary font-bold text-sm">3</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-1">Factor the Expression</h4>
+<p class="text-on-surface-variant text-sm font-mono bg-surface-container-lowest/50 py-1 px-3 rounded inline-block">(x + 2)(x + 3) = 0</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/40 flex items-center justify-center shrink-0 text-primary font-bold text-sm">4</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-1">Solve for x</h4>
+<p class="text-on-surface-variant text-sm">Set each factor to zero: <span class="font-mono">x + 2 = 0</span> or <span class="font-mono">x + 3 = 0</span>.</p>
+</div>
+</div>
+</div>
+<!-- Final Answer Box -->
+<div class="mt-10 p-6 rounded-xl bg-primary-container/5 border-2 border-primary/20 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<h5 class="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-2">Conclusion</h5>
+<p class="text-2xl font-headline font-extrabold text-primary">x = -2 and x = -3</p>
+</div>
+<!-- Feedback -->
+<div class="mt-10 pt-6 border-t border-outline-variant/10 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant/50 italic">Was this explanation helpful?</span>
+<div class="flex gap-4">
+<button class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span>
+</button>
+<button class="flex items-center gap-1.5 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">thumb_down</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Message: User -->
+<div class="flex justify-end items-start gap-4">
+<div class="max-w-[70%]">
+<div class="bg-gradient-to-br from-primary-container to-primary-fixed-dim p-5 rounded-2xl rounded-tr-none shadow-xl shadow-primary-container/10">
+<p class="text-on-primary font-medium leading-relaxed">What if the equation can't be factored?</p>
+</div>
+<span class="block text-[10px] text-on-surface-variant mt-2 text-right">Sent at 11:45 PM</span>
+</div>
+</div>
+<!-- Assistant Typing -->
+<div class="flex justify-start items-start gap-5">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-[20px]">auto_awesome</span>
+</div>
+<div class="max-w-[85%] space-y-4">
+<div class="glass-panel py-4 px-6 rounded-2xl rounded-tl-none border border-outline-variant/10 flex items-center gap-3">
+<div class="flex gap-1">
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0s;"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
+</div>
+<span class="text-sm text-on-surface-variant italic">Exploring the Quadratic Formula...</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Bar Area -->
+<div class="absolute bottom-0 left-0 right-0 p-8 pt-0">
+<div class="max-w-4xl mx-auto space-y-4">
+<!-- Suggestion Chips -->
+<div class="flex gap-3 justify-center mb-4">
+<button class="px-4 py-2 rounded-full glass-panel border border-outline-variant/20 text-xs font-semibold text-on-surface-variant hover:border-primary/40 hover:text-primary transition-all active:scale-95">Explain further</button>
+<button class="px-4 py-2 rounded-full glass-panel border border-outline-variant/20 text-xs font-semibold text-on-surface-variant hover:border-primary/40 hover:text-primary transition-all active:scale-95">Show me another example</button>
+<button class="px-4 py-2 rounded-full glass-panel border border-outline-variant/20 text-xs font-semibold text-on-surface-variant hover:border-primary/40 hover:text-primary transition-all active:scale-95">Quiz me</button>
+</div>
+<!-- Input Bar -->
+<div class="glass-panel rounded-[2rem] p-3 border border-outline-variant/20 shadow-2xl flex items-end gap-3 group focus-within:border-primary/40 transition-all">
+<button class="p-3 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface py-3 resize-none max-h-32 placeholder:text-on-surface-variant/30 font-body" placeholder="Ask a question or type a problem..." rows="1"></textarea>
+<button class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary shadow-lg shadow-primary-container/20 hover:scale-105 active:scale-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<p class="text-center text-[10px] text-on-surface-variant/40 font-medium tracking-tight">Focusing on Mathematics • Late-night Session Mode Active</p>
+</div>
+</div>
+</main>
+</div>
+</body></html>
